@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    
+    <!-- SEO Meta Tags -->
+    <title>KVA Ingeniería | Climatización, Automatización Industrial y Energía Solar en Córdoba</title>
+    <meta name="description" content="KVA Ingeniería: Líderes en refrigeración, calefacción, energía solar, domótica, automatización industrial y termometría para silos en Córdoba, Argentina.">
+    <meta name="keywords" content="refrigeración, aire acondicionado, calefacción, energía solar, domótica, automatización industrial, termometría, silos, Córdoba, Argentina">
+    <meta name="author" content="KVA Ingeniería">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://tudominio.github.io/kva-ingenieria/">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://tudominio.github.io/kva-ingenieria/">
+    <meta property="og:title" content="KVA Ingeniería | Soluciones Integrales en Climatización e Ingeniería">
+    <meta property="og:description" content="Especialistas en refrigeración, calefacción, energía solar, automatización industrial y termometría para silos.">
+    <meta property="og:image" content="https://tudominio.github.io/kva-ingenieria/assets/logos/logo-og.jpg">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://tudominio.github.io/kva-ingenieria/">
+    <meta property="twitter:title" content="KVA Ingeniería | Soluciones Integrales">
+    <meta property="twitter:description" content="Especialistas en climatización, energía solar y automatización industrial.">
+    <meta property="twitter:image" content="https://tudominio.github.io/kva-ingenieria/assets/logos/logo-og.jpg">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="./assets/logos/favicon.png">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="./css/styles.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Supabase JS -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    
+    <!-- Header -->
+    <header id="header">
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-wrapper">
+                    <div class="logo">
+                        <img src="./assets/logos/logo.png" alt="KVA Ingeniería Logo" id="logo-img">
+                    </div>
+                    
+                    <ul class="nav-menu" id="nav-menu">
+                        <li><a href="#inicio" class="nav-link">Inicio</a></li>
+                        <li><a href="#servicios" class="nav-link">Servicios</a></li>
+                        <li><a href="#nosotros" class="nav-link">Nosotros</a></li>
+                        <li><a href="#galeria" class="nav-link">Galería</a></li>
+                        <li><a href="#contacto" class="nav-link">Contacto</a></li>
+                    </ul>
+                    
+                    <div class="nav-actions">
+                        <button id="theme-toggle" class="theme-btn" aria-label="Cambiar tema">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                        <button id="login-btn" class="btn-login">
+                            <i class="fas fa-user"></i> Acceso Clientes
+                        </button>
+                        <button class="hamburger" id="hamburger">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Login Modal -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="modal-header">
+                <i class="fas fa-lock"></i>
+                <h2>Acceso para Clientes</h2>
+                <p>Ingrese sus credenciales para ver el dashboard de termometría</p>
+            </div>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="email"><i class="fas fa-envelope"></i> Email</label>
+                    <input type="email" id="email" name="email" required placeholder="correo@ejemplo.com">
+                </div>
+                <div class="form-group">
+                    <label for="password"><i class="fas fa-key"></i> Contraseña</label>
+                    <input type="password" id="password" name="password" required placeholder="••••••••">
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">
+                        <i class="fas fa-sign-in-alt"></i> Ingresar
+                    </button>
+                </div>
+                <div id="login-message" class="login-message"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Soluciones Integrales en Ingeniería</h1>
+                <p class="hero-subtitle">Especialistas en climatización, automatización industrial, energía renovable y termometría inteligente</p>
+                <div class="hero-cta">
+                    <a href="#contacto" class="btn-primary">Solicitar Presupuesto</a>
+                    <a href="#servicios" class="btn-secondary">Ver Servicios</a>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Servicios Section -->
+    <section id="servicios" class="services">
+        <div class="container">
+            <div class="section-header">
+                <h2>Nuestros Servicios</h2>
+                <p>Tecnología de vanguardia para cada necesidad de tu empresa o hogar</p>
+            </div>
+            
+            <div class="services-grid">
+                <!-- Servicio 1 -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-snowflake"></i>
+                    </div>
+                    <h3>Refrigeración & Climatización</h3>
+                    <p>Split domiciliarios, piso techo, baja silueta, equipos centrales multisplit y Rooftops. Soluciones completas de frío y calor.</p>
+                    <ul class="service-list">
+                        <li>Equipos Split residenciales</li>
+                        <li>Sistemas piso techo</li>
+                        <li>Multisplit y Rooftops</li>
+                        <li>Baja silueta</li>
+                    </ul>
+                </div>
+                
+                <!-- Servicio 2 -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <h3>Calefacción Central</h3>
+                    <p>Sistemas de calefacción eficientes: pisos radiantes, radiadores y toalleros para máximo confort.</p>
+                    <ul class="service-list">
+                        <li>Pisos radiantes</li>
+                        <li>Radiadores de diseño</li>
+                        <li>Toalleros térmicos</li>
+                        <li>Calderas de alto rendimiento</li>
+                    </ul>
+                </div>
+                
+                <!-- Servicio 3 -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-solar-panel"></i>
+                    </div>
+                    <h3>Energía Solar Fotovoltaica</h3>
+                    <p>Instalaciones solares on-grid y off-grid. Ahorrá en tu factura energética con energía limpia y renovable.</p>
+                    <ul class="service-list">
+                        <li>Paneles solares residenciales</li>
+                        <li>Sistemas industriales</li>
+                        <li>On-grid y Off-grid</li>
+                        <li>Asesoramiento energético</li>
+                    </ul>
+                </div>
+                
+                <!-- Servicio 4 -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h3>Domótica</h3>
+                    <p>Automatización inteligente de tu hogar. Control de iluminación, climatización, seguridad y más desde tu smartphone.</p>
+                    <ul class="service-list">
+                        <li>Automatización residencial</li>
+                        <li>Control por app</li>
+                        <li>Integración IoT</li>
+                        <li>Sistemas inteligentes</li>
+                    </ul>
+                </div>
+                
+                <!-- Servicio 5 -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-industry"></i>
+                    </div>
+                    <h3>Automatización Industrial</h3>
+                    <p>Optimizamos procesos industriales con tecnología de última generación. PLCs, HMI, SCADA y control de procesos.</p>
+                    <ul class="service-list">
+                        <li>Control de procesos</li>
+                        <li>PLCs Siemens LOGO</li>
+                        <li>Sistemas SCADA</li>
+                        <li>Monitoreo remoto</li>
+                    </ul>
+                </div>
+                
+                <!-- Servicio 6 -->
+                <div class="service-card featured">
+                    <div class="service-icon">
+                        <i class="fas fa-temperature-high"></i>
+                    </div>
+                    <h3>Termometría para Silos</h3>
+                    <p>Monitoreo en tiempo real de temperatura de granos. Sistema con dashboard web accesible 24/7 con históricos y alertas.</p>
+                    <ul class="service-list">
+                        <li>Sensores de temperatura</li>
+                        <li>Dashboard web en tiempo real</li>
+                        <li>Alertas automáticas</li>
+                        <li>Históricos y reportes</li>
+                    </ul>
+                    <div class="featured-badge">
+                        <i class="fas fa-star"></i> Destacado
+                    </div>
+                </div>
+                
+                <!-- Servicio 7 -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>Servicio Técnico</h3>
+                    <p>Mantenimiento preventivo y correctivo de todos nuestros equipos. Atención rápida y profesional.</p>
+                    <ul class="service-list">
+                        <li>Mantenimiento preventivo</li>
+                        <li>Reparaciones</li>
+                        <li>Atención urgente</li>
+                        <li>Garantía extendida</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="cta-section">
+                <h3>¿Necesitás una solución personalizada?</h3>
+                <p>Nuestro equipo está listo para asesorarte</p>
+                <a href="#contacto" class="btn-primary">Consultanos sin compromiso</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="nosotros" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>20 años de experiencia en ingeniería</h2>
+                    <p class="lead">KVA Ingeniería es una empresa cordobesa especializada en soluciones integrales de climatización, automatización industrial y energías renovables.</p>
+                    <p>Con más de dos décadas de trayectoria, nos consolidamos como referentes en el diseño, instalación y mantenimiento de sistemas de climatización, automatización de procesos industriales y termometría inteligente para el sector agropecuario.</p>
+                    <p>Nuestro compromiso es brindar soluciones eficientes, sustentables y de alta calidad, acompañando a nuestros clientes en cada etapa del proyecto con un equipo altamente capacitado.</p>
+                    
+                    <div class="stats">
+                        <div class="stat-item">
+                            <div class="stat-number">20+</div>
+                            <div class="stat-label">Años de experiencia</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">500+</div>
+                            <div class="stat-label">Proyectos realizados</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">100%</div>
+                            <div class="stat-label">Clientes satisfechos</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="about-features">
+                    <div class="feature-box">
+                        <i class="fas fa-certificate"></i>
+                        <h4>Equipo certificado</h4>
+                        <p>Personal 100% capacitado y especializado</p>
+                    </div>
+                    <div class="feature-box">
+                        <i class="fas fa-lightbulb"></i>
+                        <h4>Innovación constante</h4>
+                        <p>Tecnología de última generación</p>
+                    </div>
+                    <div class="feature-box">
+                        <i class="fas fa-handshake"></i>
+                        <h4>Compromiso total</h4>
+                        <p>Garantía de satisfacción en cada proyecto</p>
+                    </div>
+                    <div class="feature-box">
+                        <i class="fas fa-headset"></i>
+                        <h4>Soporte profesional</h4>
+                        <p>Atención posventa de excelencia</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="galeria" class="gallery">
+        <div class="container">
+            <div class="section-header">
+                <h2>Galería de Trabajos</h2>
+                <p>Conocé algunos de nuestros proyectos realizados</p>
+            </div>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <div class="gallery-placeholder">
+                        <i class="fas fa-snowflake"></i>
+                        <p>Split Residencial</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-placeholder">
+                        <i class="fas fa-solar-panel"></i>
+                        <p>Instalación Solar</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-placeholder">
+                        <i class="fas fa-fire"></i>
+                        <p>Piso Radiante</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-placeholder">
+                        <i class="fas fa-industry"></i>
+                        <p>Automatización</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-placeholder">
+                        <i class="fas fa-temperature-high"></i>
+                        <p>Termometría Silos</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-placeholder">
+                        <i class="fas fa-building"></i>
+                        <p>Proyecto Comercial</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contacto" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2>Contactanos</h2>
+                <p>Estamos para asesorarte en tu próximo proyecto</p>
+            </div>
+            
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <h3>Información de Contacto</h3>
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Dirección</h4>
+                            <p>Córdoba, Argentina</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Teléfono</h4>
+                            <p>+54 9 351 XXX-XXXX</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>info@kvaingenieria.com</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Horario</h4>
+                            <p>Lun - Vie: 8:00 - 18:00<br>Sáb: 9:00 - 13:00</p>
+                        </div>
+                    </div>
+                    
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div class="contact-form-wrapper">
+                    <form id="contact-form" class="contact-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="nombre">Nombre completo</label>
+                                <input type="text" id="nombre" name="nombre" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="telefono">Teléfono</label>
+                                <input type="tel" id="telefono" name="telefono" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email-contact">Email</label>
+                            <input type="email" id="email-contact" name="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="servicio">Servicio de interés</label>
+                            <select id="servicio" name="servicio" required>
+                                <option value="">Seleccioná un servicio</option>
+                                <option value="refrigeracion">Refrigeración y Climatización</option>
+                                <option value="calefaccion">Calefacción Central</option>
+                                <option value="solar">Energía Solar</option>
+                                <option value="domotica">Domótica</option>
+                                <option value="automatizacion">Automatización Industrial</option>
+                                <option value="termometria">Termometría para Silos</option>
+                                <option value="servicio-tecnico">Servicio Técnico</option>
+                                <option value="otro">Otro</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="mensaje">Mensaje</label>
+                            <textarea id="mensaje" name="mensaje" rows="5" required></textarea>
+                        </div>
+                        
+                        <div class="form-actions-contact">
+                            <button type="submit" class="btn-primary">
+                                <i class="fas fa-paper-plane"></i> Enviar Mensaje
+                            </button>
+                            <button type="button" id="whatsapp-btn" class="btn-whatsapp">
+                                <i class="fab fa-whatsapp"></i> Enviar por WhatsApp
+                            </button>
+                        </div>
+                        
+                        <div id="form-message" class="form-message"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Clients Section -->
+    <section class="clients">
+        <div class="container">
+            <h3>Empresas que confían en nosotros</h3>
+            <div class="clients-grid">
+                <div class="client-logo">Cliente 1</div>
+                <div class="client-logo">Cliente 2</div>
+                <div class="client-logo">Cliente 3</div>
+                <div class="client-logo">Cliente 4</div>
+                <div class="client-logo">Cliente 5</div>
+                <div class="client-logo">Cliente 6</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h4>KVA Ingeniería</h4>
+                    <p>Soluciones integrales en climatización, automatización y energías renovables.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Servicios</h4>
+                    <ul>
+                        <li><a href="#servicios">Refrigeración</a></li>
+                        <li><a href="#servicios">Calefacción</a></li>
+                        <li><a href="#servicios">Energía Solar</a></li>
+                        <li><a href="#servicios">Domótica</a></li>
+                        <li><a href="#servicios">Automatización</a></li>
+                        <li><a href="#servicios">Termometría</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Empresa</h4>
+                    <ul>
+                        <li><a href="#nosotros">Nosotros</a></li>
+                        <li><a href="#galeria">Galería</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                        <li><a href="#" id="login-footer">Acceso Clientes</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Contacto</h4>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-map-marker-alt"></i> Córdoba, Argentina</li>
+                        <li><i class="fas fa-phone"></i> +54 9 351 XXX-XXXX</li>
+                        <li><i class="fas fa-envelope"></i> info@kvaingenieria.com</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 KVA Ingeniería. Todos los derechos reservados.</p>
+                <p>Diseñado y desarrollado con <i class="fas fa-heart"></i> en Córdoba</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="back-to-top" aria-label="Volver arriba">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- JavaScript -->
+    <script src="./js/main.js"></script>
+</body>
+</html>
+    

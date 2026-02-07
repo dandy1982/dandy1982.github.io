@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tudominio.github.io/kva-ingenieria/sitemap.xml
